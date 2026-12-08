@@ -1,5 +1,8 @@
 # Publishes the site on GitHub Pages at each push to main: the repo as it is, no build.
 # Files and folders starting with a dot (.github, .gitignore) aren't published.
+# Two jobs, never one: GitHub's artifact listing can lag the upload by a moment, and deploy-pages asks once
+# (github.com/actions/deploy-pages/issues/451): the deploy, on a runner of its own, asks seconds later. A failed
+# deploy is re-run alone (gh run rerun RUN --failed), its artifact uploaded once.
 name: pages
 
 on:
@@ -18,16 +21,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  upload:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: .
+
+  deploy:
+    needs: upload
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v5
