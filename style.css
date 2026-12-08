@@ -1,4 +1,49 @@
-/* caliche: its styles. Only a base so far, from nido's starter: the site's own design replaces it. */
+/* caliche: its styles, from nido's starter. Four parts: its tokens (its colours, type, space: change them
+   first), the base and the layout (kept as the site grows), and the holding page (replaced by the site's own
+   pages). No web fonts, no images: a site adds its own. */
+
+/* --- Tokens -------------------------------------------------------------------------------------------------- */
+
+:root {
+  --paper: #f4f1ea;
+  --ink: #1d1b18;
+  --ink-soft: #5d5850;
+  --rule: #d8d2c6;
+  --accent: #a8462f;
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* A fluid type scale, from a phone's width to a desktop's */
+  --step--1: clamp(0.8rem, 0.77rem + 0.13vw, 0.875rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.11rem + 0.45vw, 1.45rem);
+  --step-2: clamp(1.45rem, 1.28rem + 0.85vw, 1.95rem);
+  --step-3: clamp(1.75rem, 1.45rem + 1.5vw, 2.6rem);
+  --step-4: clamp(2.1rem, 1.6rem + 2.5vw, 3.5rem);
+
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --measure: 65ch;
+  --wide: 80rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #161513;
+    --ink: #ece7de;
+    --ink-soft: #a9a297;
+    --rule: #35322d;
+    --accent: #e08b6f;
+  }
+}
+
+/* --- Base ---------------------------------------------------------------------------------------------------- */
 
 *,
 *::before,
@@ -13,10 +58,43 @@ html {
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  color: #1a1a1a;
-  background: #fff;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--step-0) / 1.6 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.5em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--step-4);
+}
+
+h2 {
+  font-size: var(--step-3);
+}
+
+h3 {
+  font-size: var(--step-2);
+}
+
+p {
+  max-width: var(--measure);
+  margin: 0 0 1em;
+  text-wrap: pretty;
 }
 
 img,
@@ -30,61 +108,211 @@ svg {
 
 a {
   color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Read by a screen reader, not shown */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Hidden until it has the keyboard's focus: the first Tab on a page */
 .skip-link {
   position: absolute;
   top: -100%;
-  left: 1rem;
-  padding: 0.5rem 1rem;
-  background: #fff;
-  color: #1a1a1a;
+  left: var(--gutter);
+  z-index: 10;
+  padding: var(--space-xs) var(--space-s);
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
 }
 
 .skip-link:focus {
-  top: 1rem;
+  top: var(--space-s);
 }
+
+/* --- Layout: the header and footer of every page ------------------------------------------------------------- */
 
 .site-header,
-main,
-.site-footer {
-  max-width: 72rem;
+.site-footer,
+main {
+  width: 100%;
+  max-width: var(--wide);
   margin-inline: auto;
-  padding: 1.5rem;
+  padding-inline: var(--gutter);
 }
 
+/* A hairline under the header and over the footer, as wide as the content */
+.site-header,
+.site-footer {
+  background: linear-gradient(var(--rule), var(--rule)) no-repeat;
+  background-size: calc(100% - 2 * var(--gutter)) 1px;
+}
+
+/* Its name, then its sections and its languages (if it has more than one) at the right; on a phone, its name
+   above the other two */
 .site-header {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem 2rem;
   align-items: baseline;
-  justify-content: space-between;
+  gap: var(--space-xs) var(--space-l);
+  padding-block: var(--space-m);
+  background-position: center bottom;
 }
 
 .site-name {
-  font-weight: 700;
+  margin-right: auto;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
   text-decoration: none;
+}
+
+@media (max-width: 40em) {
+  .site-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+
+  .site-name {
+    grid-column: 1 / -1;
+    margin-right: 0;
+  }
 }
 
 .site-header ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--space-xs) var(--space-m);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-[aria-current] {
-  text-decoration-thickness: 0.15em;
-  text-underline-offset: 0.25em;
+.site-header nav a {
+  font-size: var(--step--1);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration-color: transparent;
 }
+
+.site-header nav a:hover,
+.site-header nav [aria-current] {
+  text-decoration-color: currentColor;
+}
+
+/* The language switch, apart from the sections */
+.languages {
+  padding-left: var(--space-m);
+  border-left: 1px solid var(--rule);
+}
+
+@media (max-width: 40em) {
+  .languages {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+.site-footer {
+  padding-block: var(--space-m);
+  background-position: center top;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* --- The holding page: the site's name until its pages are made (replaced by them) -------------------------- */
+
+.holding {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-block: var(--space-xl) clamp(3rem, 12vh, 8rem);
+}
+
+.holding__name {
+  margin: 0;
+  font-size: clamp(3.5rem, 1.5rem + 11vw, 11rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.holding__soon {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  margin: var(--space-l) 0 0;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.holding__soon::before {
+  content: "";
+  width: 3.5rem;
+  height: 1px;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+/* Its name rises into place, the line draws itself: on screens that want motion, and only there */
+@media (prefers-reduced-motion: no-preference) {
+  .holding__name {
+    animation: rise 1.2s var(--ease) both;
+  }
+
+  .holding__soon {
+    animation: rise 1.2s 0.3s var(--ease) both;
+  }
+
+  .holding__soon::before {
+    animation: draw 1s 0.6s var(--ease) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* --- Motion and print, for every page ------------------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -94,5 +322,17 @@ main,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .skip-link,
+  .site-header nav {
+    display: none;
+  }
+
+  body {
+    background: none;
+    color: #000;
   }
 }
