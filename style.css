@@ -239,7 +239,7 @@ a {
   --at: calc(0.577 * var(--hero));  /* the title's middle */
   --sub: max(1.35rem, calc(60 * var(--u)));
   --under: calc(var(--at) + 178 * var(--u));  /* the subtitle's top */
-  --nav-l: calc(918 * var(--u));    /* the nav's rule: where it starts, how far down */
+  --nav-l: calc(918 * var(--u));    /* the nav: where it starts, how far down */
   --nav-h: calc(149 * var(--u));
   position: relative;
   height: var(--hero);
@@ -296,7 +296,6 @@ a {
   right: 0;
   left: var(--nav-l);
   height: var(--nav-h);
-  border-bottom: 1px solid var(--thread);
 }
 
 .hero__nav a {
@@ -407,25 +406,15 @@ a {
   z-index: 5;
   left: 0;
   height: calc(var(--nav-h) + (var(--bar) - var(--nav-h)) * var(--dock));
-  border-bottom: 0;
   pointer-events: none;
 }
 
-.is-docking .hero__nav::before,
-.is-docking .hero__nav::after {
+.is-docking .hero__nav::before {
   content: "";
   position: absolute;
   inset: 0;
-}
-
-.is-docking .hero__nav::before {
   background: var(--ground);
   opacity: var(--veil);
-}
-
-.is-docking .hero__nav::after {
-  left: calc(var(--nav-l) * (1 - var(--dock)));
-  border-bottom: 1px solid var(--thread);
 }
 
 .is-docking .hero__nav a {
@@ -769,6 +758,7 @@ a {
     --fs-s: clamp(1rem, 1.2vw, 1.55rem);
     --fs-tag: clamp(0.8rem, 0.95vw, 1.2rem);
     position: relative;
+    left: calc(-1 * min(2.8vw, 2.55rem));             /* the design fills its right edge: off the scrollbar, as much room each side */
     width: var(--w0);
     height: calc(3980 * var(--v));
     margin-inline: auto;
@@ -840,7 +830,7 @@ a {
 
   .node--l .icon--pala {         /* the raised shovel, before the first line */
     position: absolute;
-    translate: -108% -0.75em;
+    translate: -77% -0.88em;      /* its handle over the first letter */
   }
 
   .node--l .codes,
@@ -1004,7 +994,7 @@ a {
   }
 
   .node .icon--pala {
-    margin: -0.8em 0.2em 0 0;
+    margin: -0.88em -0.42em 0 0;
   }
 
   .scan {
@@ -1107,12 +1097,28 @@ a {
   top: 0;
   float: right;
   z-index: 1;
-  padding: 0.45rem 0.8rem 0.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
   background: var(--ink);
   color: #fff;
-  font: 400 0.85rem / 1 var(--mark);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0;                  /* its word, "Cerrar", stays for screen readers: what's seen is an X */
+}
+
+.ficha__close::before,
+.ficha__close::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 0.6rem);
+  top: calc(50% - 1px);
+  width: 1.2rem;
+  height: 2px;
+  background: currentColor;
+  rotate: 45deg;
+}
+
+.ficha__close::after {
+  rotate: -45deg;
 }
 
 .ficha__close:hover {
@@ -1160,6 +1166,23 @@ a {
 
 .ficha aside p + p {
   margin-top: 0.5rem;
+}
+
+.ficha__list {                   /* a year's films: title / place / who made it */
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.ficha__list li {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--ink);
+  color: var(--brown);
+}
+
+.ficha__list b {
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .ficha__film .icon {
