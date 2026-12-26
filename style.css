@@ -337,13 +337,13 @@ a {
   position: absolute;
   left: calc(1073 * var(--u));
   top: var(--under);
-  font: 400 var(--sub) / 1.05 var(--display);
+  font: 300 var(--sub) / 1.05 var(--display);
   color: var(--title);
 }
 
 .subtitle b {
   display: block;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 /* What says there's more below: the map's sun on its line, over a chevron; a link to the map. */
@@ -490,7 +490,8 @@ a {
 
 /* -- the map: what's the same at every width ------------------------------------------------------------------- */
 
-.map {
+.map {                          /* both timelines in Archivo; the years and labels keep Oswald */
+  font-family: var(--display);
   position: relative;
   overflow: clip;
 }
@@ -1151,6 +1152,10 @@ a {
   margin-top: 0.3rem;
   font: 500 1.1rem / 1.25 var(--display);
   color: var(--brown);
+}
+
+.ficha__rojo {                   /* what the board sets in red */
+  color: var(--orange-d);
 }
 
 .ficha blockquote {
