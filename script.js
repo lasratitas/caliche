@@ -301,7 +301,13 @@
     }
     const [coast, third, second, first] = svg.querySelectorAll("path");
     const line = (el, dx, sway) => ({ el, sway, kx: 1, ky: 1, y0: 0, pts: base.map(([x, y]) => [x + dx * k, y]) });
-    coast.setAttribute("d", `M${line(coast, 17).pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("L")}`);
+    // the coast, only by the years without films: 1898 to 1902, and 1906
+    coast.setAttribute("d", [...years.querySelectorAll(".year--vacio")].map((el) => {
+      const from = pageTop(el) - seaTop;
+      const to = from + el.offsetHeight + 5 * k;
+      const pts = line(coast, 17).pts.filter((p) => p[1] >= from && p[1] <= to);
+      return pts.length ? `M${pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("L")}` : "";
+    }).join(""));
     return [line(first, 0, SWAY[0] * 0.6), line(second, 5, SWAY[1] * 0.6), line(third, 9, SWAY[2] * 0.6)];
   }
 
