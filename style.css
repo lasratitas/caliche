@@ -262,6 +262,37 @@ a {
   width: max(896 * var(--art), min(0.7 * var(--hero), 46vw));  /* up to the top, as the design has it */
 }
 
+.hero__credit,
+.photo__credit {                 /* a picture's source, up along its right edge */
+  position: absolute;
+  right: 0.25rem;
+  bottom: 0.6rem;
+  padding: 0.6em 0.25em;
+  background: rgb(254 254 253 / 0.82);
+  font: 300 max(0.6rem, calc(13 * var(--u, 0px))) / 1.3 var(--display);
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  color: #574f47;
+}
+
+.hero__credit { max-height: calc(100% - 8rem); }
+.photo__credit {                 /* outside it, on the ground itself */
+  right: auto;
+  left: calc(100% + 0.25rem);
+  bottom: 0;
+  max-height: 100%;
+  padding: 0;
+  background: none;
+  color: rgb(87 79 71 / 0.6);
+}
+
+.photo__credit--below {          /* a low picture: its text is longer than its edge */
+  position: static;
+  margin-top: 0.4rem;
+  writing-mode: horizontal-tb;
+  rotate: none;
+}
+
 .hero__rock {
   left: calc(149 * var(--u));
   top: calc(var(--at) - 598 * var(--art));
@@ -290,7 +321,7 @@ a {
   height: var(--nav-h);
 }
 
-.hero__nav a {
+.hero__nav button {
   position: absolute;
   top: calc(54 * var(--u));
   right: calc(110 * var(--u));
@@ -302,10 +333,10 @@ a {
   font: 700 max(1rem, calc(38 * var(--u))) / 1 var(--display);
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--ink);
+  color: #574f47;
 }
 
-.hero__nav a:hover {
+.hero__nav button:hover {
   text-decoration: underline;
 }
 
@@ -409,7 +440,7 @@ a {
   opacity: var(--veil);
 }
 
-.is-docking .hero__nav a {
+.is-docking .hero__nav button {
   z-index: 1;
   pointer-events: auto;
   transform: translateY(var(--nav-y));
@@ -501,6 +532,19 @@ a {
 .map__art img {
   position: absolute;
   max-width: none;
+}
+
+.map__workers { margin: 0; }
+.map__workers img { display: block; width: 100%; height: auto; opacity: 0.8; }
+
+.map__street { margin: 0; }
+
+.map__street img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.7;
+  mask-image: linear-gradient(#000 70%, transparent);  /* its lower edge is cut straight */
 }
 
 .map__earth {
@@ -881,7 +925,40 @@ a {
     flex-direction: row-reverse;
   }
 
-  .map__rock { left: calc(61 / 32.65 * 1vw); top: calc(63 / 32.65 * 1vw); width: calc(659 / 32.65 * 1vw); }
+  .map__rock,
+  .map__workers,
+  .map__street {                 /* they sink as the page goes by */
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  .map__rock {                   /* across the orange line from the 16 de agosto */
+    left: calc(2570 * var(--u));
+    top: calc(2400 * var(--v));
+    width: calc(640 * var(--u));
+  }
+
+  .map__workers {                /* below the Artículo 12 nº6, clear of Luis Oddó */
+    left: calc(2220 * var(--u));
+    top: calc(180 * var(--v));
+    width: calc(1010 * var(--u));       /* its source fits beside it */
+  }
+
+  .map__rock--alta {             /* between the two lines, by 1905 */
+    left: calc(1650 * var(--u));
+    top: calc(1965 * var(--v));
+    width: calc(300 * var(--u));
+  }
+
+  .map__street {                 /* behind the coast, above its 1890; wider where the screen has room beside the stage */
+    z-index: -1;
+    right: calc((3265 - 1351) * var(--u));
+    top: calc(200 * var(--v));
+    width: calc(1230 * var(--u) + (100vw - var(--w0)) / 2);
+  }
+
+  .map__street figcaption { max-width: 60%; }  /* short of the coast */
 }
 
 .ln, .th, .dot {
@@ -898,6 +975,7 @@ a {
 .dot { stroke: var(--brown); stroke-width: 13; stroke-linecap: round; }
 .dot--cine { stroke: var(--orange); }
 .dot--big { stroke-width: 19; }
+.lines--dots { z-index: 1; pointer-events: none; }   /* the threads' ends, whole, over the pictures they reach */
 
 /* the sun, in place of the red dot at the line's start: script.js has it ride the line as the page is scrolled */
 .stage { isolation: isolate; }
@@ -942,10 +1020,6 @@ a {
   }
 
   .has-sea .line--costa .years::before { background: none; }
-
-  .line + .line {
-    margin-top: 4.5rem;
-  }
 
   .line__title {
     margin-bottom: 1.6rem;
@@ -1035,7 +1109,17 @@ a {
   .code .icon { top: 0.2rem; }
 
   .map__earth { left: -30vw; right: auto; bottom: auto; width: 180vw; height: auto; }
-  .map__rock { left: auto; right: -4rem; top: 1rem; width: 15rem; opacity: 0.7; }
+  .map__rock[data-speed] { width: 15rem; margin: 3.5rem auto; opacity: 0.7; transform: none; }  /* between the two lines, still */
+  .map__rock--alta { display: none; }  /* no room beside the texts */
+  .map__workers[data-speed] { position: relative; width: calc(100% - 3rem); margin: 0 0 2.4rem 3rem; transform: none; }
+  .photo__credit {               /* below it: up its edge the text doesn't fit */
+    position: static;
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+    writing-mode: horizontal-tb;
+    rotate: none;
+  }
+  .map__street[data-speed] { width: 100%; margin-top: 3rem; transform: none; }
 
   .title {
     left: 1.25rem;
@@ -1066,7 +1150,7 @@ a {
     top: calc(var(--at) - 0.35 * var(--big) - 0.582 * var(--rock));
     width: var(--rock);
   }
-  .hero__nav a { top: 0.9rem; right: 1rem; }
+  .hero__nav button { top: 0.9rem; right: 1rem; }
 
   .legend {
     gap: 0.35rem 1.1rem;
@@ -1244,46 +1328,167 @@ a {
   color: var(--code);
 }
 
-/* -- the foot: the projector, the project, the reel ------------------------------------------------------------ */
+/* the project's: larger than the others, in two columns */
+.ficha--proyecto {
+  width: min(76rem, 100vw - 1.5rem);
+  max-height: 92vh;
+  padding: clamp(1.3rem, 4vw, 3.5rem);
+}
+
+@media (min-width: 46em) {       /* the X in a margin of its own: it stays as the text goes by */
+  .ficha--proyecto { padding-right: 6rem; }
+  .ficha--proyecto .ficha__close { translate: 4.25rem; }
+}
+
+.ficha--proyecto .ficha__title { font-size: clamp(1.8rem, 5vw, 3.2rem); }
+.ficha--proyecto > .ficha__sub { font-size: clamp(1.1rem, 2vw, 1.4rem); }
+.ficha--proyecto > section,
+.ficha--proyecto > .ficha__cols { margin-top: 2.6rem; }
+
+.ficha--proyecto h3 {
+  margin-bottom: 1rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--ink);
+  font: 600 1.25rem / 1.2 var(--display);
+  color: var(--title);
+}
+
+.ficha--proyecto h4 { font: 600 1.1rem / 1.25 var(--display); }
+.ficha--proyecto :is(div, section) > p + p { margin-top: 0.9rem; }
+.ficha--proyecto h4 + .ficha__sub { font-size: 1rem; }
+
+.ficha__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.6rem clamp(1.6rem, 4vw, 3.5rem);
+}
+
+.ficha__team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1.2rem 1.6rem;
+}
+
+.ficha__team b { font-weight: 600; }
+
+.ficha__more {
+  margin-top: 0.9rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.ficha__more:hover { color: var(--orange-d); }
+
+/* -- the foot: the brown earth, rising in specks into the white ------------------------------------------------- */
 
 .footer {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr minmax(0, 34rem) 1fr;
-  gap: 2rem;
+  grid-template-columns: 20.5% 39.5% 1fr;
+  column-gap: 5.2%;
   align-items: end;
+  padding: 29vw 3% 2.6vw 5.7%;
+  font-size: clamp(1rem, 1.1vw, 2.6rem);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;     /* or a Mac thickens white letters on brown: Light looked Regular */
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.35;
+  color: #fff;
   overflow: clip;
 }
 
-.footer__projector { width: clamp(6rem, 8vw, 11rem); }
-.footer__reel { width: clamp(11rem, 19vw, 24rem); justify-self: end; }
-.footer__text { padding-block: 3rem; }
-
-.footer h2 {
-  font: 600 1.7rem / 1.1 var(--display);
-  color: var(--title);
+/* It is taller than the picture: the specks at their size, and their texture on down */
+.footer::before,
+.footer::after {
+  --wide: max(48rem, 100vw);
+  --deep: calc(0.36 * var(--wide));
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("img/pie-tierra.webp") top center / var(--wide) auto no-repeat;
+  mask-image: linear-gradient(#000 var(--deep), transparent 0);
 }
 
-.footer__sub {
-  margin: 0.3rem 0 1.4rem;
-  color: var(--brown);
+.footer::after {
+  top: calc(var(--deep) - 3rem);
+  background: url("img/pie-textura.jpg") top center / calc(0.622 * var(--wide)) auto;
+  mask-image: linear-gradient(transparent, #000 3rem);
 }
 
-.footer h3 {
-  margin-bottom: 0.3rem;
-  font: 400 0.95rem / 1.2 var(--mark);
-  letter-spacing: 0.08em;
+.footer__fund { width: 105.2%; max-width: none; }  /* the picture has an empty edge on its right */
+
+.footer__title {
+  margin-bottom: 1.5em;
   text-transform: uppercase;
-  color: var(--orange-d);
+  color: #fbe08f;
 }
 
-.footer p + p {
-  margin-top: 1rem;
+.footer__title b { display: block; font-weight: 500; }
+
+.footer__link,
+.footer h2 {
+  font: 400 1em / 1.35 var(--display);
+  text-transform: uppercase;
+}
+
+.footer__nav p:nth-of-type(-n + 2) { margin-bottom: 0.7em; }
+.footer h2 { margin-bottom: 0.2em; }
+
+.footer a { color: inherit; text-decoration: none; }
+.footer :is(a, button):is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 0.2em; }
+.footer :is(a, button):focus-visible { outline: 2px solid #fbe08f; outline-offset: 3px; }
+
+.footer__ig {
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.2em;
+  vertical-align: -0.08em;
+  fill: none;
+  stroke: #fbe08f;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.footer__more {                  /* on the same three columns */
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+  margin-top: 2.6em;
+  padding-top: 1.8em;
+  border-top: 1px solid rgb(255 255 255 / 0.35);
+  font-size: 0.9em;
+}
+
+.footer__more h2 { margin-bottom: 0.6em; color: #fbe08f; }
+.footer__more p + p { margin-top: 0.7em; }
+.footer__more dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2em 1em; margin: 0; }
+.footer__more dd { margin: 0; }
+
+.footer__end {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 2.4em;
+  font-size: 0.9em;
+  text-transform: uppercase;
 }
 
 @media (max-width: 60em) {
-  .footer { grid-template-columns: 1fr 1fr; gap: 0 1rem; }
-  .footer__text { grid-column: 1 / -1; grid-row: 1; padding: 2.5rem 1.5rem 1rem; }
+  .footer {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+    padding: max(14.5rem, 30vw) 1.5rem 1.5rem;
+  }
+
+  .footer__fund { width: min(100%, 20rem); }
+  .footer__text { max-width: 34rem; }
+  .footer__more { row-gap: 2rem; margin-top: 0; }
+  .footer__more p { max-width: 34rem; }
+  .footer__end { margin-top: 0; }
 }
 
 /* -- motion: script.js adds it to a page that reads whole without ---------------------------------------------- */

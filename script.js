@@ -181,7 +181,7 @@
   const title = document.querySelector(".title");
   const legend = document.querySelector(".legend");
   const cue = document.querySelector(".cue");
-  const project = document.querySelector(".hero__nav a");
+  const project = document.querySelector(".hero__nav button");
   const between = (a, b, v) => Math.min(1, Math.max(0, (v - a) / (b - a)));
   const smooth = (t) => t * t * (3 - 2 * t);
   let dock = null;  // where the title goes: how far left and up, how small, over how much scroll
