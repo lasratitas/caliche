@@ -537,7 +537,9 @@ a {
 .map__workers { margin: 0; }
 .map__workers img { display: block; width: 100%; height: auto; opacity: 0.8; }
 
-.map__street { margin: 0; }
+.map__street, .map__strike, .map__meeting { margin: 0; }
+.map__strike img, .map__meeting img { display: block; width: 100%; height: auto; }
+.map__meeting img { aspect-ratio: 1500 / 930; object-fit: cover; object-position: bottom; }  /* less of its empty sky */
 
 .map__street img {
   display: block;
@@ -927,6 +929,8 @@ a {
 
   .map__rock,
   .map__workers,
+  .map__strike,
+  .map__meeting,
   .map__street {                 /* they sink as the page goes by */
     position: absolute;
     max-width: none;
@@ -941,8 +945,8 @@ a {
 
   .map__workers {                /* below the Artículo 12 nº6, clear of Luis Oddó */
     left: calc(2220 * var(--u));
-    top: calc(180 * var(--v));
-    width: calc(1010 * var(--u));       /* its source fits beside it */
+    top: calc(170 * var(--v));
+    width: calc(1010 * var(--u) + min(0.55 * (100vw - var(--w0)) / 2, 9.5rem));  /* its source fits beside it; larger where there's room beside the stage */
   }
 
   .map__rock--alta {             /* between the two lines, by 1905 */
@@ -959,6 +963,20 @@ a {
   }
 
   .map__street figcaption { max-width: 60%; }  /* short of the coast */
+
+  .map__meeting {                /* between the two lines, from the orange one's 1907 to the pampinos */
+    z-index: -1;
+    left: calc(1440 * var(--u));
+    top: calc(2992 * var(--v));
+    width: calc(735 * var(--u));
+  }
+
+  .map__strike {                 /* behind the coast's end, beside the pampinos */
+    z-index: -1;
+    left: calc(539 * var(--u));
+    top: calc(3535 * var(--v));
+    width: calc(1150 * var(--u));
+  }
 }
 
 .ln, .th, .dot {
@@ -1119,7 +1137,9 @@ a {
     writing-mode: horizontal-tb;
     rotate: none;
   }
-  .map__street[data-speed] { width: 100%; margin-top: 3rem; transform: none; }
+  .map__street[data-speed] { width: 100%; margin-bottom: 2rem; transform: none; }
+  .map__meeting[data-speed] { margin: 1.1rem 0 0.8rem 3rem; transform: none; }
+  .map__strike[data-speed] { width: 100%; margin-top: 3rem; transform: none; }
 
   .title {
     left: 1.25rem;
