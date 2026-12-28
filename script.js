@@ -275,7 +275,7 @@
       svg = document.createElementNS(SVG, "svg");
       svg.setAttribute("class", "sea--phone");
       svg.setAttribute("aria-hidden", "true");
-      for (const n of ["costa", "mar-3", "mar-2", "mar-1"]) {
+      for (const n of ["costa", "costa ln--tope", "mar-3", "mar-2", "mar-1"]) {
         const p = document.createElementNS(SVG, "path");
         p.setAttribute("class", `ln ln--${n}`);
         svg.append(p);
@@ -299,15 +299,25 @@
     for (let y0 = 0; y0 * k < height; y0 += 320) {
       for (const p of one) if ((p.y + y0) * k <= height) base.push([p.x * k, (p.y + y0) * k]);
     }
-    const [coast, third, second, first] = svg.querySelectorAll("path");
+    const [coast, bars, third, second, first] = svg.querySelectorAll("path");
     const line = (el, dx, sway) => ({ el, sway, kx: 1, ky: 1, y0: 0, pts: base.map(([x, y]) => [x + dx * k, y]) });
-    // the coast, only by the years without films: 1898 to 1902, and 1906
-    coast.setAttribute("d", [...years.querySelectorAll(".year--vacio")].map((el) => {
-      const from = pageTop(el) - seaTop;
-      const to = from + el.offsetHeight + 5 * k;
-      const pts = line(coast, 17).pts.filter((p) => p[1] >= from && p[1] <= to);
-      return pts.length ? `M${pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("L")}` : "";
+    // the coast, open at each year--tope (1902, 1903 and 1907), a bar over the date and one under it
+    const track = line(coast, 17).pts;
+    const gaps = [...years.querySelectorAll(".year--tope > .mark")].map((el) => {
+      const y = pageTop(el) - seaTop;
+      return [y - 9, y + el.offsetHeight + 9];
+    });
+    const ends = [];
+    let from = 0;
+    coast.setAttribute("d", [...gaps, [height, height]].map(([shut, open], i) => {
+      const pts = track.filter((p) => p[1] >= from && p[1] <= shut);
+      from = open;
+      if (!pts.length) return "";
+      if (i) ends.push(pts[0]);
+      if (i < gaps.length) ends.push(pts[pts.length - 1]);
+      return `M${pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("L")}`;
     }).join(""));
+    bars.setAttribute("d", ends.map(([x, y]) => `M${(x - 7).toFixed(1)} ${y.toFixed(1)}h14`).join(""));
     return [line(first, 0, SWAY[0] * 0.6), line(second, 5, SWAY[1] * 0.6), line(third, 9, SWAY[2] * 0.6)];
   }
 
@@ -344,8 +354,8 @@
         if (!l.pts) {      // once: the design's own line, in steps
           l.pts = [];
           const length = l.el.getTotalLength();
-          for (let d = 0; d < length; d += 10) {
-            const p = l.el.getPointAtLength(d);
+          for (let d = 0; d < length + 10; d += 10) {  // its very end too
+            const p = l.el.getPointAtLength(Math.min(d, length));
             l.pts.push([p.x, p.y]);
           }
         }

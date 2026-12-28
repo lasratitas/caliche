@@ -28,7 +28,7 @@
   --orange-d: #b84a16;          /* where it carries text: enough contrast with white */
   --cream: #ecdfc6;
   --sea: #4b8c8f;
-  --coast: #bb681a;
+  --coast: #7084a0;
   --thread: #51463a;
   --legend: 3.7rem;
   --screen: max(100vh, 24rem);
@@ -511,11 +511,13 @@ a {
   background: var(--ink);
 }
 
-.legend__vacio {                 /* a stretch of the coast's line */
+.legend__vacio {                 /* a gap in the coast's line, between its two bars */
   flex: none;
-  width: 2.9em;
-  height: 0.87em;
+  width: 3.2em;
+  height: 1.12em;
 }
+
+.legend__vacio .ln { stroke-width: 2.2; }
 
 @media (min-width: 48em) and (max-width: 99.99em) {  /* no room for the six in a row: four, and the two lines under them */
   .legend { padding-inline: max(1.2rem, calc((100% - 60rem) / 2)); }
@@ -971,7 +973,7 @@ a {
     width: calc(735 * var(--u));
   }
 
-  .map__strike {                 /* behind the coast's end, beside the pampinos */
+  .map__strike {                 /* where the coast's lines end (y 4955), beside the pampinos: still, so that they meet */
     z-index: -1;
     left: calc(539 * var(--u));
     top: calc(3535 * var(--v));
@@ -985,7 +987,8 @@ a {
 }
 
 .ln--linea { stroke: var(--orange); stroke-width: 3.2; }
-.ln--costa { stroke: var(--coast); stroke-width: 3; stroke-linecap: round; }  /* only by the years without films: 1898 to 1902, and 1906 */
+.ln--costa { stroke: var(--coast); stroke-width: 3; stroke-linecap: round; }  /* all along the sea; its gaps, at 1902, 1903 and 1907, are the void of films */
+.ln--tope { stroke-linecap: butt; }  /* the bars that close it there, over and under each */
 .ln--mar-1 { stroke: var(--sea); stroke-width: 1.8; stroke-dasharray: 4 4; }
 .ln--mar-2, .ln--mar-3 { stroke: var(--sea); stroke-width: 2.4; opacity: 0.4; }
 .th { stroke: var(--thread); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0.5 4.6; }
@@ -1063,18 +1066,6 @@ a {
   .line--costa .years::before {
     background-image: url("img/costa.svg");
   }
-
-  .year--vacio { position: relative; }
-
-  .year--vacio::before {         /* the coast, by the years without films */
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0.2rem;
-    width: 1.75rem;
-    background: url("img/vacio.svg") 0 0 / 1.75rem auto repeat-y;
-  }
-
-  .has-sea .year--vacio::before { display: none; }
 
   .mark {
     position: relative;
